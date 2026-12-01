@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CINEMORA — Your Cinema Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #11131b;
+      --surface-light: #1a1c27;
+      --text: #f7f7fb;
+      --muted: #9295a5;
+      --accent: #c6a0ff;
+      --accent-2: #8d5cf6;
+      --border: rgba(255,255,255,.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    /* NAVBAR */
+    .navbar {
+      height: 78px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 20;
+      background: linear-gradient(180deg, rgba(0,0,0,.78), transparent);
+    }
+
+    .logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #c6c6d0;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: white; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.07);
+      padding: 10px 13px;
+      border-radius: 30px;
+    }
+
+    .search-box input {
+      width: 125px;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: white;
+      font-size: 12px;
+    }
+
+    .search-box input::placeholder { color: #aaa; }
+
+    .profile {
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #d6b2ff, #7550c8);
+      color: #171020;
+      font-weight: 800;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      color: white;
+      border: 0;
+      font-size: 25px;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 690px;
+      height: 88vh;
+      max-height: 850px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 100px 8% 60px;
+      background:
+        linear-gradient(90deg, #090a0f 0%, rgba(9,10,15,.94) 27%, rgba(9,10,15,.45) 58%, rgba(9,10,15,.12) 100%),
+        linear-gradient(0deg, #090a0f 0%, transparent 36%),
+        url('https://image.tmdb.org/t/p/original/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg') center 28%/cover;
+    }
+
+    .hero-content {
+      max-width: 570px;
+      position: relative;
+      z-index: 2;
+      animation: fadeUp .9s ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 25px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(52px, 7vw, 88px);
+      line-height: .98;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+      display: block;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      color: #d0d0d8;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .rating { color: #f5c66a; font-weight: 700; }
+    .tag {
+      border: 1px solid rgba(255,255,255,.25);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+    }
+
+    .hero-description {
+      max-width: 460px;
+      color: #b6b6c1;
+      line-height: 1.8;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons { display: flex; gap: 13px; flex-wrap: wrap; }
+
+    .btn {
+      border: 0;
+      padding: 14px 23px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #171020;
+    }
+
+    .btn-primary:hover {
+      background: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(198,160,255,.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.12);
+      color: white;
+      border: 1px solid rgba(255,255,255,.13);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover { background: rgba(255,255,255,.22); }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 35px;
+      right: 7%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #b5b5c0;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .hero-bottom span {
+      width: 27px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    /* MAIN CONTENT */
+    main { padding: 0 6% 70px; }
+
+    .section { margin-top: 48px; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 15px;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: -.5px;
+    }
+
+    .section-title span { color: var(--accent); }
+
+    .view-all {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      transition: .2s;
+    }
+
+    .view-all:hover { color: var(--accent); }
+
+    /* FILTERS */
+    .filters {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter {
+      border: 1px solid var(--border);
+      color: #aaaab8;
+      background: var(--surface);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 11px;
+      transition: .2s;
+    }
+
+    .filter:hover, .filter.active {
+      background: var(--accent);
+      color: #171020;
+      border-color: var(--accent);
+    }
+
+    /* MOVIE CARDS */
+    .movie-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 22px 17px;
+    }
+
+    .movie-card {
+      min-width: 0;
+      cursor: pointer;
+      transition: transform .3s;
+      animation: fadeUp .6s ease both;
+    }
+
+    .movie-card:hover { transform: translateY(-7px); }
+
+    .poster {
+      height: 260px;
+      border-radius: 9px;
+      overflow: hidden;
+      position: relative;
+      background: var(--surface-light);
+    }
+
+    .poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .movie-card:hover .poster img { transform: scale(1.07); }
+
+    .poster::after {
+      content: '';
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.7));
+      pointer-events: none;
+    }
+
+    .poster-rating {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: rgba(0,0,0,.7);
+      backdrop-filter: blur(8px);
+      color: #f6ca72;
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .poster-play {
+      position: absolute;
+      z-index: 3;
+      bottom: 13px;
+      right: 13px;
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #171020;
+      opacity: 0;
+      transform: scale(.8);
+      transition: .25s;
+    }
+
+    .movie-card:hover .poster-play { opacity: 1; transform: scale(1); }
+
+    .movie-info { padding: 12px 2px 0; }
+
+    .movie-info h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .movie-info p {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .movie-info p span { margin: 0 5px; color: #555; }
+
+    /* FEATURE STRIP */
+    .feature-strip {
+      margin-top: 65px;
+      padding: 35px;
+      border-radius: 13px;
+      border: 1px solid rgba(198,160,255,.15);
+      background:
+        radial-gradient(circle at 90% 20%, rgba(141,92,246,.2), transparent 35%),
+        linear-gradient(110deg, #171321, #11131b);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .feature-strip h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .feature-strip p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 35px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* MODAL */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,.85);
+      backdrop-filter: blur(10px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .modal.show { display: grid; }
+
+    .modal-content {
+      width: min(520px, 100%);
+      background: #171923;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px;
+      position: relative;
+      animation: fadeUp .3s ease;
+    }
+
+    .modal-content h2 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .modal-content p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px;
+      right: 17px;
+      color: white;
+      background: none;
+      border: 0;
+      font-size: 25px;
+    }
+
+    .no-results {
+      grid-column: 1/-1;
+      color: var(--muted);
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1000px) {
+      .movie-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .poster { height: 240px; }
+      .hero { background-position: 60% center; }
+    }
+
+    @media (max-width: 760px) {
+      .navbar { height: 68px; padding: 0 5%; }
+      .logo { font-size: 23px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 5%;
+        right: 5%;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #151620;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .nav-links.open { display: flex; }
+      .search-box { padding: 9px; }
+      .search-box input { width: 75px; }
+      .profile { display: none; }
+      .hero {
+        min-height: 650px;
+        height: 82vh;
+        padding: 110px 6% 65px;
+        background-position: 65% center;
+      }
+      .hero h1 { font-size: 60px; }
+      .hero-description { font-size: 13px; }
+      main { padding: 0 5% 50px; }
+      .movie-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
+      .poster { height: 220px; }
+      .feature-strip { padding: 25px; }
+    }
+
+    @media (max-width: 480px) {
+      .navbar { gap: 10px; }
+      .nav-actions { gap: 10px; }
+      .search-box input { width: 65px; }
+      .hero { min-height: 620px; }
+      .hero h1 { font-size: 52px; }
+      .hero-bottom { display: none; }
+      .movie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .poster { height: 250px; }
+      .section-title { font-size: 20px; }
+      .feature-strip { align-items: flex-start; flex-direction: column; }
+      .feature-strip h2 { font-size: 22px; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a class="logo" href="#" style="text-decoration:none;color:white;">CINE<span>MORA.</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#" class="active">Home</a>
+      <a href="#trending">Trending</a>
+      <a href="#movies">Movies</a>
+      <a href="#genres">Genres</a>
+    </nav>
+
+    <div class="nav-actions">
+      <label class="search-box">
+        <span>⌕</span>
+        <input type="search" id="searchInput" placeholder="Search movies...">
+      </label>
+      <div class="profile">S</div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Cinemora Original · Featured</div>
+      <h1>THE <span>BATMAN</span></h1>
+      <div class="meta">
+        <span class="rating">★ 7.8</span>
+        <span>2022</span>
+        <span class="tag">4K ULTRA HD</span>
+        <span>2h 56m</span>
+        <span>Action / Crime</span>
+      </div>
+      <p class="hero-description">
+        When a sadistic serial killer begins murdering key political figures in Gotham,
+        Batman is forced to investigate the city's hidden corruption and question
+        the darkness surrounding its past.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn btn-primary" onclick="openMovie('The Batman')">▶ Watch Trailer</button>
+        <button class="btn btn-secondary" onclick="openMovie('The Batman')">＋ My Watchlist</button>
+      </div>
+    </div>
+    <div class="hero-bottom"><span></span> 01 / 04 &nbsp; FEATURED FILM</div>
+  </section>
+
+  <main>
+    <section class="section" id="trending">
+      <div class="section-header">
+        <h2 class="section-title">Trending <span>Now</span></h2>
+        <a class="view-all" href="#movies">Explore all →</a>
+      </div>
+      <div class="movie-grid" id="trendingGrid"></div>
+    </section>
+
+    <section class="section" id="movies">
+      <div class="section-header">
+        <h2 class="section-title">Explore <span>Movies</span></h2>
+        <span class="view-all" id="movieCount">All titles</span>
+      </div>
+
+      <div class="filters" id="genres">
+        <button class="filter active" data-genre="All">All</button>
+        <button class="filter" data-genre="Action">Action</button>
+        <button class="filter" data-genre="Sci-Fi">Sci-Fi</button>
+        <button class="filter" data-genre="Drama">Drama</button>
+        <button class="filter" data-genre="Thriller">Thriller</button>
+        <button class="filter" data-genre="Animation">Animation</button>
+      </div>
+
+      <div class="movie-grid" id="movieGrid"></div>
+    </section>
+
+    <section class="feature-strip">
+      <div>
+        <div class="eyebrow">Your next obsession</div>
+        <h2>Great stories. One destination.</h2>
+        <p>Discover something unforgettable from every corner of cinema.</p>
+      </div>
+      <a href="#movies" class="btn btn-primary" style="text-decoration:none;">Explore Collection →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <div class="logo" style="font-size:21px;margin-bottom:8px;">CINE<span>MORA.</span></div>
+      <p>© 2026 CINEMORA. A concept streaming experience.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Privacy</a>
+      <a href="#">Support</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="movieModal" onclick="closeMovie(event)">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeMovie()">×</button>
+      <div class="eyebrow">CINEMORA CINEMA</div>
+      <h2 id="modalTitle">Movie title</h2>
+      <p>This is a front-end demo. Connect a licensed video source or trailer link to enable actual playback.</p>
+      <button class="btn btn-primary" onclick="closeMovie()">Got it</button>
+    </div>
+  </div>
+
+  <script>
+    const movies = [
+      {
+        title: "Dune: Part Two", year: 2024, genre: "Sci-Fi", rating: "8.5",
+        image: "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+        description: "Paul Atreides unites with Chani and the Fremen."
+      },
+      {
+        title: "Oppenheimer", year: 2023, genre: "Drama", rating: "8.3",
+        image: "https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg",
+        description: "The story of the scientist behind the atomic bomb."
+      },
+      {
+        title: "Interstellar", year: 2014, genre: "Sci-Fi", rating: "8.7",
+        image: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+        description: "A journey beyond the boundaries of our universe."
+      },
+      {
+        title: "John Wick: Chapter 4", year: 2023, genre: "Action", rating: "7.7",
+        image: "https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
+        description: "John Wick takes his fight against the High Table global."
+      },
+      {
+        title: "Spider-Man: Across the Spider-Verse", year: 2023, genre: "Animation", rating: "8.6",
+        image: "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+        description: "Miles Morales travels across the multiverse."
+      },
+      {
+        title: "The Dark Knight", year: 2008, genre: "Action", rating: "9.0",
+        image: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+        description: "Batman faces the Joker in Gotham City."
+      },
+      {
+        title: "Inception", year: 2010, genre: "Thriller", rating: "8.8",
+        image: "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+        description: "A thief enters the dreams of his targets."
+      },
+      {
+        title: "Avatar: The Way of Water", year: 2022, genre: "Sci-Fi", rating: "7.5",
+        image: "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
+        description: "Return to Pandora for a breathtaking adventure."
+      },
+      {
+        title: "Joker", year: 2019, genre: "Drama", rating: "8.4",
+        image: "https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",
+        description: "A comedian's life takes a dark and unexpected turn."
+      },
+      {
+        title: "A Quiet Place", year: 2018, genre: "Thriller", rating: "7.5",
+        image: "https://image.tmdb.org/t/p/w500/nAU74GmpUk7t5iklEp3bufwDq4n.jpg",
+        description: "A family must live in silence to survive."
+      }
+    ];
+
+    const trending = movies.slice(0, 5);
+    let activeGenre = "All";
+
+    function createCard(movie) {
+      return `
+        <article class="movie-card" onclick="openMovie('${movie.title.replace(/'/g, "\\'")}')">
+          <div class="poster">
+            <img src="${movie.image}" alt="${movie.title} poster" loading="lazy"
+              onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#292039,#11131b)'">
+            <span class="poster-rating">★ ${movie.rating}</span>
+            <span class="poster-play">▶</span>
+          </div>
+          <div class="movie-info">
+            <h3>${movie.title}</h3>
+            <p>${movie.year}<span>•</span>${movie.genre}</p>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMovies() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = movies.filter(movie => {
+        const matchesGenre = activeGenre === "All" || movie.genre === activeGenre;
+        const matchesSearch = movie.title.toLowerCase().includes(query);
+        return matchesGenre && matchesSearch;
+      });
+
+      document.getElementById("movieGrid").innerHTML = filtered.length
+        ? filtered.map(createCard).join("")
+        : '<p class="no-results">No movies found. Try another search or genre.</p>';
+
+      document.getElementById("movieCount").textContent =
+        `${filtered.length} ${filtered.length === 1 ? "title" : "titles"}`;
+    }
+
+    document.getElementById("trendingGrid").innerHTML = trending.map(createCard).join("");
+    renderMovies();
+
+    document.getElementById("searchInput").addEventListener("input", renderMovies);
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelector(".filter.active").classList.remove("active");
+        button.classList.add("active");
+        activeGenre = button.dataset.genre;
+        renderMovies();
+      });
+    });
+
+    function openMovie(title) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("movieModal").classList.add("show");
+    }
+
+    function closeMovie(event) {
+      if (!event || event.target.id === "movieModal") {
+        document.getElementById("movieModal").classList.remove("show");
+      }
+    }
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("navLinks").classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>
